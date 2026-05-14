@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安全密码破译挑战 |</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background: #0f2c52;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+        .level {
+            background: #1a3a66;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .cipher {
+            font-size: 22px;
+            letter-spacing: 5px;
+            color: #ff6b6b;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .hint {
+            color: #a0c4ff;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ffd700;
+            color: #0f2c52;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>☺安全密码破译挑战</h1>
+
+    <!-- 第1关：数字=汉字笔画 -->
+    <div class="level">
+        <h3>第1关：笔画密码 · 库区禁令</h3>
+        <p class="cipher">7 13 10 4 (Y J Y H)</p>
+        <p class="hint">提示：数字=汉字笔画 英文=汉字拼音；4个字，库区最基本安全禁令</p>
+        <input type="text" id="ans1" placeholder="输入破译结果">
+        <button onclick="check1()">提交破译</button>
+        <div class="result" id="res1"></div>
+    </div>
+
+    <!-- 第2关：拼音首字母（中文拼音） -->
+    <div class="level">
+        <h3>第2关：拼音密码 · 装卸要求</h3>
+        <p class="cipher">QNQF </p>
+        <p class="hint">提示：拼音首字母；4个字，民爆物品装卸口诀</p>
+        <input type="text" id="ans2" placeholder="输入破译结果">
+        <button onclick="check2()">提交破译</button>
+        <div class="result" id="res2"></div>
+    </div>
+
+    <!-- 第3关：符号替换汉字 -->
+ <div class="level">
+        <h3>第3关：符号密码 · 安全理念</h3>
+        <p class="cipher">🛡️   ✅   🏆   1️⃣</p>
+        <p class="hint">提示：符号换成汉字；4个字，安全月核心口号</p>
+        <input type="text" id="ans3" placeholder="输入破译结果">
+        <button onclick="check3()">提交破译</button>
+        <div class="result" id="res3"></div>
+    </div>
+
+      <!-- 第4关：坚守红线 -->
+    <div class="level">
+        <h3>第4关：部件密码 · 安全底线</h3>
+        <p class="cipher">（Ⅱ+又+土），（宀+寸），（纟+工）（纟+戋）</p>
+        <p class="hint">提示：拼字</p>
+        <input type="text" id="ans4" placeholder="输入破译结果">
+        <button onclick="check4()">提交破译</button>
+        <div class="result" id="res4"></div>
+    </div>
+
+ <div class="level">
+        <h3>第5关：顺序密码 · 价值理念</h3>
+        <p class="cipher">命 上 至 生</p>
+        <p class="hint">提示：合理顺序；4个字，安全核心价值</p>
+        <input type="text" id="ans5" placeholder="输入破译结果">
+        <button onclick="check5()">提交破译</button>
+        <div class="result" id="res5"></div>
+    </div>
+
+</div>
+
+<script>
+    // 第1关答案：严禁烟火
+    function check1() {
+        let ans = document.getElementById("ans1").value.trim();
+        if (ans === "严禁烟火") {
+            document.getElementById("res1").innerText = "✅ 破译成功！库区禁令：严禁烟火";
+            document.getElementById("res1").style.color = "#39ff14";
+        } else {
+            document.getElementById("res1").innerText = "❌ 再试试！";
+            document.getElementById("res1").style.color = "#ff4444";
+        }
+    }
+
+    // 第2关答案：轻拿轻放 
+    function check2() {
+        let ans = document.getElementById("ans2").value.trim();
+        if (ans === "轻拿轻放 ") {
+            document.getElementById("res2").innerText = "✅ 破译成功！装卸口诀：轻拿轻放";
+            document.getElementById("res2").style.color = "#39ff14";
+        } else {
+            document.getElementById("res2").innerText = "❌ 再试试！";
+            document.getElementById("res2").style.color = "#ff4444";
+        }
+    }
+
+    // 第3关答案：安全第一
+    function check3() {
+        let ans = document.getElementById("ans3").value.trim();
+        if (ans === "安全第一") {
+            document.getElementById("res3").innerText = "✅ 破译成功！安全理念：安全第一";
+            document.getElementById("res3").style.color = "#39ff14";
+        } else {
+            document.getElementById("res3").innerText = "❌ 再试试！";
+            document.getElementById("res3").style.color = "#ff4444";
+        }
+    }
+
+     // 第4关：坚守红线
+    function check4() {
+        let ans = document.getElementById("ans4").value.trim();
+        if (ans === "坚守红线") {
+            document.getElementById("res4").innerText = "✅ 破译成功！安全底线：坚守红线";
+            document.getElementById("res4").style.color = "#39ff14";
+        } else {
+            document.getElementById("res4").innerText = "❌ 再试试！";
+            document.getElementById("res4").style.color = "#ff4444";
+        }
+    }
+
+    // 第5关：生命至上
+    function check5() {
+        let ans = document.getElementById("ans5").value.trim();
+        if (ans === "生命至上") {
+            document.getElementById("res5").innerText = "✅ 破译成功！价值理念：生命至上";
+            document.getElementById("res5").style.color = "#39ff14";
+        } else {
+            document.getElementById("res5").innerText = "❌ 再试试！";
+            document.getElementById("res5").style.color = "#ff4444";
+        }
+    }
+</script>
+</body>
+</html>
